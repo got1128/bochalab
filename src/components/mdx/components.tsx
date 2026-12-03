@@ -1,11 +1,21 @@
 import Link from "next/link";
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
 import type { ComponentPropsWithoutRef } from "react";
+import { findPostByUrl, isPostUrl } from "@/lib/posts";
 import { Callout } from "./Callout";
 
 // MDX 內文的元件對照表。樣式主要寫在 globals.css 的 .prose-bocha 裡。
 
 function A({ href = "", children, ...rest }: ComponentPropsWithoutRef<"a">) {
+  // 連到還沒發布的文章（例如系列的下一篇）：先顯示成文字，避免讀者點到 404
+  if (isPostUrl(href) && !findPostByUrl(href)) {
+    return (
+      <span>
+        {children}
+        <span className="text-[0.875em] text-ink-muted">（即將推出）</span>
+      </span>
+    );
+  }
   // 站內連結用 next/link，站外連結開新分頁
   if (href.startsWith("/") || href.startsWith("#")) {
     return (

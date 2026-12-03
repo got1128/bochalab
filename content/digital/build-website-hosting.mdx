@@ -1,0 +1,134 @@
+---
+title: "網站要放在哪裡？主機、部署與連上網域（GitHub Pages 實例）｜如何建立自己的網站 5"
+description: "有了網域，還需要一個放網站的地方。波波用 BOCHA Lab 放在 GitHub Pages 的經驗，解釋主機和部署是什麼、免費主機的限制，以及怎麼把網域接上網站。"
+category: "digital"
+date: "2027-01-03"
+tags: ["如何建立自己的網站", "主機", "GitHub Pages", "部署", "網站入門"]
+series: "build-website"
+seriesTitle: "如何建立自己的網站"
+seriesOrder: 5
+cover: "/images/journal/build-website-hosting-cover.webp"
+coverAlt: "波波和茶茶把一箱箱寫著 HTML、CSS 的紙箱搬進一間小房子，門口掛著 bochalab.com 門牌"
+draft: true
+sources:
+  - title: "GitHub Docs：GitHub Pages limits（使用限制）"
+    url: "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+  - title: "GitHub Docs：GitHub Pages 限制（中文版，含可使用的方案）"
+    url: "https://docs.github.com/zh/enterprise-cloud@latest/pages/getting-started-with-github-pages/github-pages-limits"
+  - title: "GitHub Docs：Managing a custom domain for your GitHub Pages site"
+    url: "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site"
+  - title: "GitHub Docs：Verifying your custom domain for GitHub Pages"
+    url: "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages"
+  - title: "GitHub Docs：Securing your GitHub Pages site with HTTPS"
+    url: "https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https"
+  - title: "Vercel Docs：Hobby Plan"
+    url: "https://vercel.com/docs/plans/hobby"
+---
+
+<Callout type="discovery" title="波波的調查開場">
+上一篇我們買好了門牌（網域），但門牌後面還是一片空地。
+
+這篇要解決的問題是：網站的檔案要放在哪裡，別人才看得到？
+</Callout>
+
+## 主機是什麼？
+
+**主機（hosting）就是放網站檔案的地方。**
+
+還記得[第 2 篇](/journal/digital/build-website-frontend-backend/)說的伺服器嗎？主機就是一台 24 小時開著、連著網路的伺服器，別人打開你的網址時，它就把網站的檔案傳過去。
+
+用房子來比喻：
+
+- **網域**＝門牌地址
+- **主機**＝房子
+- **網站檔案**＝屋子裡的家具
+- **DNS**＝讓別人照著門牌，找到這間房子的地圖
+
+只有門牌沒有房子，客人照著地址來，只會看到一片空地。
+
+## 部署是什麼？
+
+**部署（deploy）就是把網站檔案「搬進」主機的過程。**
+
+就像搬家：在自己電腦上寫好的網站，要打包好、搬到主機上，別人才看得到。每次改了內容，例如新增一篇文章，就要重新部署一次。
+
+現在很多主機可以設定成**自動部署**：你把改好的檔案上傳到指定的地方，主機就會自動重新打包、更新網站，不用每次手動搬家。
+
+## 免費主機也能用嗎？
+
+可以，特別是**靜態網站**。因為靜態網站只需要把檔案原封不動地傳出去，不用跑後端程式，很多服務都提供免費方案。
+
+BOCHA Lab 現在放在 **GitHub Pages**。GitHub 是一個存放程式碼的平台，GitHub Pages 是它提供的網站主機服務。
+
+### 免費方案的限制，一定要先看清楚
+
+免費不代表沒有條件。以 GitHub Pages 為例，官方文件寫到：
+
+- **網站大小**：發布的網站**不能超過 1 GB**
+- **流量**：每月有 **100 GB 的軟性頻寬上限**
+- **儲存庫要公開**：免費帳號只能用**公開的儲存庫**（放程式碼的地方）來開 GitHub Pages，私人儲存庫要付費方案才行
+- **不能拿來做生意**：GitHub Pages **不是用來免費經營線上事業、電商網站，或以商業交易為主的網站**
+
+對 BOCHA Lab 這種知識文章網站來說，這些限制都夠用。1 GB 可以放非常多篇文章，原始碼公開也沒關係，甚至可以當成學習的教材。
+
+<Callout title="茶茶小補充">
+「不能做生意」這點很重要。BOCHA Lab 未來計畫賣數位產品，到時候就要搬到允許商業使用的主機。
+
+其他免費主機也常有類似限制。例如 Vercel 的官方文件寫到，它的免費 Hobby 方案**只限非商業的個人使用**。
+
+所以選主機時，記得看清楚「商業使用」的條款。
+</Callout>
+
+### 為了以後搬家，現在就要做的事
+
+因為知道以後可能會換主機，我們做了兩個決定：
+
+1. **一開始就用自己的網域**：換主機時，只要把網域重新指向新主機，網址完全不變，讀者和 Google 都不會受影響。如果一開始用主機給的免費網址，換主機就等於換地址。
+2. **網站用標準的方式建置**：不依賴某一家主機的特殊功能，搬家時直接把檔案搬過去就好。
+
+## 把網域接上網站
+
+房子蓋好了，最後一步是讓門牌指向這間房子。這需要在兩個地方設定：
+
+### 1. 在主機那邊：告訴主機「我的門牌是什麼」
+
+以 GitHub Pages 為例，要在網站的設定裡填入你的網域，例如 `bochalab.com`。
+
+GitHub 官方文件特別提醒：**要先在 GitHub Pages 加上自訂網域，再去 DNS 那邊設定**。如果順序反過來，有可能讓別人有機會把網站放到你的子網域上。
+
+### 2. 在 DNS 那邊：告訴大家「這個門牌在哪間房子」
+
+接著到管理網域 DNS 的地方（BOCHA Lab 是 Cloudflare），新增幾筆 **DNS 記錄**。常見的有兩種：
+
+- **A 記錄**：把網域指向一組 IP 位址，像是寫下「這個門牌在某某座標」
+- **CNAME 記錄**：把網域指向另一個網域名稱，像是寫下「這個門牌的位置，請參考另一個地址」
+
+要填哪些記錄、填什麼值，每個主機都不一樣，**請照著主機的官方文件填**，不要照抄別人的設定。
+
+<Callout type="warning" title="波波的提醒">
+如果你的 DNS 在 Cloudflare，記錄旁邊會有一朵雲，可以切換「Proxied」（橘色）和「DNS only」（灰色）。設定 GitHub Pages 時，我們的做法是先用「DNS only」，確認網站和 HTTPS 都正常之後，再考慮要不要開啟其他功能。
+
+另外，Cloudflare 的 DNS 裡還有品牌信箱用的記錄（第 6 篇會提到），改 DNS 時**千萬不要誤刪**。
+</Callout>
+
+## 別忘了：HTTPS 和網域驗證
+
+**HTTPS** 是網站的「加密連線」，網址列會出現一個鎖頭。GitHub 官方文件說明，**所有 GitHub Pages 網站，包括設定好自訂網域的網站，都支援 HTTPS**。記得在設定裡勾選「強制使用 HTTPS」。想知道 HTTPS 是什麼，可以看這篇：[HTTPS 是什麼？](/journal/digital/https-what-is-it/)
+
+**網域驗證**則是一個容易被忽略的安全設定。GitHub 官方文件說明，驗證網域可以**防止其他 GitHub 使用者接管你的自訂網域**，拿來發布他們自己的網站。驗證方式是在 DNS 加一筆 TXT 記錄，而且這筆記錄要**一直保留**，網域才會維持在驗證狀態。
+
+{/* 部屬花了大概十分鐘，將工作流程建立起來，重點是內容 */}
+
+## 小結：從零到上線的順序
+
+1. 寫好網站檔案（[第 7 篇](/journal/digital/build-website-with-ai/)會聊怎麼用 AI 幫忙）
+2. 選一個主機，把檔案部署上去
+3. 在主機設定裡填入自訂網域
+4. 到 DNS 新增記錄，讓網域指向主機
+5. 開啟 HTTPS，完成網域驗證
+
+<Callout type="discovery" title="波波的調查結論">
+網域是門牌，主機是房子，部署是搬家，DNS 是地圖。
+
+免費主機很好用，但記得先看清楚限制，尤其是能不能拿來做生意。
+</Callout>

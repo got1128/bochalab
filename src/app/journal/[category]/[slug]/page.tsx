@@ -3,10 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
+import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkGfm from "remark-gfm";
 import { mdxComponents } from "@/components/mdx/components";
 import { PostCard } from "@/components/PostCard";
-import { formatDate, getAllPosts, getPost, getRelatedPosts } from "@/lib/posts";
+import { SeriesBadge, SeriesNav } from "@/components/SeriesNav";
+import { formatDate, getAllPosts, getPost, getRelatedPosts, shortTitle } from "@/lib/posts";
 import { articleJsonLd, jsonLdHtml, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -73,7 +75,8 @@ export default async function PostPage({ params }: PageProps<"/journal/[category
             草稿：只在本機預覽出現，不會發布到正式網站
           </p>
         )}
-        <h1 className="text-3xl font-bold leading-snug tracking-wide md:text-4xl md:leading-snug">{post.title}</h1>
+        <SeriesBadge post={post} />
+        <h1 className="text-3xl font-bold leading-snug tracking-wide md:text-4xl md:leading-snug">{shortTitle(post)}</h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-muted">{post.description}</p>
         <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">
           <span>
@@ -117,10 +120,12 @@ export default async function PostPage({ params }: PageProps<"/journal/[category
       )}
 
       <div className="prose-bocha mt-10 border-t border-ink/15 pt-8">
-        <MDXRemote source={post.body} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+        <MDXRemote source={post.body} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm, remarkCjkFriendly] } }} />
       </div>
 
       <footer className="mt-16 max-w-[40em] space-y-12 text-[1.0625rem]">
+        <SeriesNav post={post} />
+
         {post.sources.length > 0 && (
           <section aria-labelledby="sources-title" className="rounded-xl bg-paper-deep/60 p-6">
             <h2 id="sources-title" className="font-bold">

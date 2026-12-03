@@ -1,0 +1,141 @@
+---
+title: "網站上線之後：用 Search Console 讓 Google 找到你，用 GA4 知道誰來看｜如何建立自己的網站 8"
+description: "網站上線不是終點。波波整理上線後一定要做的設定：Google Search Console、要求建立索引、GA4 流量分析、UTM 追蹤連結，還有我們裝錯 GTM 的踩雷經驗。"
+category: "digital"
+date: "2027-01-24"
+tags: ["如何建立自己的網站", "Search Console", "GA4", "SEO", "UTM"]
+series: "build-website"
+seriesTitle: "如何建立自己的網站"
+seriesOrder: 8
+cover: "/images/journal/build-website-after-launch-cover.webp"
+coverAlt: "波波站在小屋門口拿著望遠鏡看遠方，茶茶在旁邊的黑板上畫著訪客人數的長條圖"
+draft: true
+sources:
+  - title: "Google Search Central：Ask Google to recrawl your URLs"
+    url: "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl"
+  - title: "Search Console 說明：Inspect and troubleshoot a single page（網址審查）"
+    url: "https://support.google.com/webmasters/answer/12482179?hl=en"
+  - title: "Google Search Central：Get started with Search Console"
+    url: "https://developers.google.com/search/docs/monitor-debug/search-console-start"
+  - title: "Analytics 說明：Set up Analytics for a website and/or app"
+    url: "https://support.google.com/analytics/answer/14183469?hl=en"
+  - title: "Analytics 說明：Enhanced measurement events（加強型評估）"
+    url: "https://support.google.com/analytics/answer/9216061?hl=en"
+  - title: "Analytics 說明：Configure your Google tag settings（依瀏覽記錄變更計算網頁瀏覽）"
+    url: "https://support.google.com/analytics/answer/12131703?hl=en"
+---
+
+<Callout type="discovery" title="波波的調查開場">
+bochalab.com 上線了！但網站上線，不代表 Google 已經知道你的存在，也不代表你知道誰來看過。
+
+這篇整理上線之後一定要做的幾件事。
+</Callout>
+
+## 兩個免費工具，各管一件事
+
+上線後，最重要的是這兩個 Google 的免費工具：
+
+- **Google Search Console**：看**網站在 Google 搜尋上的表現**。Google 有沒有收錄你的頁面？別人搜尋什麼字找到你？
+- **Google Analytics 4（GA4）**：看**進到網站之後發生什麼事**。有多少人來？看了哪幾篇？從哪裡來的？
+
+用開店來比喻：Search Console 是在看「**路人有沒有在地圖上看到你的店**」，GA4 是在看「**客人進店之後逛了哪些區**」。
+
+## Search Console：讓 Google 找到你
+
+### 1. 先驗證網站是你的
+
+在 Search Console 加入你的網站後，Google 會請你證明「這個網站真的是你的」。常見的方式是在 DNS 加一筆記錄，或在網站放一段驗證碼。
+
+### 2. 提交 Sitemap
+
+**Sitemap（網站地圖）**是一份列出網站所有頁面的清單，讓 Google 更快知道你有哪些內容。在 Search Console 裡提交 Sitemap 的網址就可以了。
+
+想知道 Sitemap 是什麼，可以看這篇：[Sitemap 是什麼？](/journal/digital/sitemap-what-is-it/)
+
+### 3. 重要頁面：手動要求建立索引
+
+「**建立索引**」就是 Google 把你的頁面收進它的資料庫，之後才有機會出現在搜尋結果裡。
+
+新網站可以用 **網址審查（URL Inspection）** 工具，請 Google 來看看你的頁面：
+
+1. 在 Search Console 最上方的搜尋列，輸入頁面的完整網址
+2. 如果顯示 Google 還沒找到這個頁面，先點 **測試線上網址**，再點 **要求建立索引**
+
+Google 官方文件提醒兩件事：
+
+- 手動提交**有配額限制**
+- 同一個網址**重複要求，並不會讓 Google 比較快來**
+
+所以不用每一頁都手動提交，**挑首頁和最重要的幾篇文章**就好，其他的交給 Sitemap。BOCHA Lab 挑的是首頁和 4 篇最重要的文章。
+
+<Callout title="茶茶小補充">
+要求建立索引只是「請 Google 來看看」，**不保證一定會收錄，也不會馬上出現在搜尋結果**，通常要等一段時間。耐心等就好。
+</Callout>
+
+## GA4：知道誰來看
+
+### 1. 建立資源和資料串流
+
+在 GA4 建立一個「資源」，再新增一個「網站」的資料串流，填入你的網址。完成後會拿到一組評估 ID，看起來像 `G-XXXXXXXXXX`，把它裝到網站上就能開始記錄。
+
+### 2. 確認「加強型評估」有開
+
+Google 官方說明，**加強型評估會自動收集網頁瀏覽和其他事件**，建議在建立資料串流時就開啟。
+
+裡面有一個選項特別重要：**依瀏覽記錄事件計算網頁瀏覽**。Google 的說明是，這個設定會在**網站改變瀏覽器的瀏覽記錄時，記錄一次網頁瀏覽**，對「單頁式應用程式」特別有用。
+
+聽不懂沒關係，簡單說：**很多現代網站在你點連結換頁時，其實沒有重新載入整個網頁**。如果沒開這個選項，GA4 可能只記到你看的第一頁，後面換的頁都沒算到。BOCHA Lab 用的框架就是這類網站，所以一定要確認有開。
+
+### 3. 用「即時」報表測試
+
+裝好之後，打開 GA4 的 **報表 → 即時**，再用手機打開你的網站。如果畫面上出現 1 位訪客，就代表成功了。
+
+<Callout type="warning" title="波波的踩雷紀錄：GTM 裝了，卻什麼都沒記到">
+一開始，我們在網站上裝的是 **Google Tag Manager（GTM）**。GTM 是一個「代碼管理工具」，可以把很多追蹤代碼集中管理，但它**本身不會記錄任何資料**，要在裡面另外設定 GA4 才行。
+
+我們裝了 GTM，卻沒有在裡面設定 GA4，所以上線初期，**一筆資料都沒有記到**。
+
+後來改成直接在網站裝 GA4，才開始正常記錄。
+
+另外要注意：**不要同時「直接裝 GA4」又「在 GTM 裡也裝 GA4」**，這樣每次瀏覽都可能被算兩次。對新手的小網站來說，直接裝 GA4 就夠了。
+</Callout>
+
+## UTM：知道讀者從哪裡來
+
+在 IG 或 Threads 分享文章時，可以在網址後面加上 **UTM 參數**，例如：
+
+`https://bochalab.com/journal/digital/dns-what-is-it/?utm_source=instagram`
+
+這樣在 GA4 就能看到：這位讀者是**從 Instagram 來的**。分享到 Threads 時，就改成 `utm_source=threads`。
+
+一段時間之後，你就會知道哪個平台帶來最多讀者，之後經營社群時更有方向。
+
+## 上線後的定期檢查
+
+不用每天盯著數字看，BOCHA Lab 的節奏是：
+
+- **每兩週**：看 Search Console 的「成效」報表，找出「**曝光很多、點擊很少**」的文章。這代表大家在搜尋結果看到了，卻沒有點進來，可以試著改寫標題和描述
+- **每個月**：看 GA4，哪些文章最多人看？讀者從哪個平台來？用這些資訊決定下個月要寫什麼
+
+## 系列總結：從零到擁有自己的網站
+
+走完這 8 篇，你已經知道：
+
+1. [為什麼要有自己的網站](/journal/digital/build-website-why/)
+2. [網站怎麼運作：前端、後端、資料庫](/journal/digital/build-website-frontend-backend/)
+3. [怎麼選建站方式](/journal/digital/build-website-choose-tools/)
+4. [怎麼取網域、去哪裡買](/journal/digital/build-website-domain/)
+5. [網站放在哪、怎麼接上網域](/journal/digital/build-website-hosting/)
+6. [怎麼免費擁有品牌信箱](/journal/digital/build-website-brand-email/)
+7. [怎麼用 AI 幫忙做網站](/journal/digital/build-website-with-ai/)
+8. 上線後怎麼讓人找到你（就是這篇）
+
+{/* bochalab.com 上線第一個月後分享相關數據及心得 */}
+
+<Callout type="discovery" title="波波的調查結論">
+網站上線是起點，不是終點。
+
+用 Search Console 讓 Google 找到你，用 GA4 了解讀者，然後繼續寫下去。
+
+這份調查報告，送給所有想擁有自己網站的你。Wheek！
+</Callout>

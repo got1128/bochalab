@@ -21,6 +21,12 @@ export type PostFrontmatter = {
   coverAlt?: string;
   draft: boolean;
   sources: Source[];
+  /** 系列代號，例如 "build-website"（選填，三個系列欄位要一起填） */
+  series?: string;
+  /** 系列顯示名稱，例如「如何建立自己的網站」 */
+  seriesTitle?: string;
+  /** 系列內的順序，從 1 開始 */
+  seriesOrder?: number;
 };
 
 export type Post = PostFrontmatter & {
@@ -64,8 +70,25 @@ function validate(file: string, folder: string, slug: string, fm: Record<string,
   const updated = str("updated");
   if (fm.updated !== undefined && (!updated || !DATE_PATTERN.test(updated))) errors.push("updated 格式要是 YYYY-MM-DD");
 
-  const cover = str("cover");
+  let cover = str("cover");
   if (cover && !str("coverAlt")) errors.push("有 cover 時必須填 coverAlt");
+  // 封面圖還沒做好時：先不顯示封面（文章頁改用專欄圖示、分享圖改用預設圖），不讓 build 失敗
+  if (cover && !fs.existsSync(path.join(process.cwd(), "public", cover))) {
+    // 草稿還沒有封面是正常的，只有已發布的文章才提醒
+    if (fm.draft !== true) console.warn(`⚠ ${file}：找不到封面 public${cover}，先使用預設圖`);
+    cover = undefined;
+  }
+
+  const series = str("series");
+  const seriesTitle = str("seriesTitle");
+  const seriesOrder = fm.seriesOrder;
+  if (series || seriesTitle || seriesOrder !== undefined) {
+    if (!series || !SLUG_PATTERN.test(series)) errors.push("series 只能用英文小寫、數字和連字號");
+    if (!seriesTitle) errors.push("有 series 時必須填 seriesTitle");
+    if (typeof seriesOrder !== "number" || !Number.isInteger(seriesOrder) || seriesOrder < 1) {
+      errors.push("seriesOrder 必須是 1 以上的整數");
+    }
+  }
 
   const tags = fm.tags ?? [];
   if (!Array.isArray(tags) || tags.some((t) => typeof t !== "string")) errors.push("tags 必須是文字陣列");
@@ -87,9 +110,12 @@ function validate(file: string, folder: string, slug: string, fm: Record<string,
     updated,
     tags: tags as string[],
     cover,
-    coverAlt: str("coverAlt"),
+    coverAlt: cover ? str("coverAlt") : undefined,
     draft: fm.draft === true,
     sources: sources as Source[],
+    series,
+    seriesTitle,
+    seriesOrder: series ? (seriesOrder as number) : undefined,
   };
 }
 
@@ -142,6 +168,33 @@ export function getPostsByCategory(category: CategorySlug): Post[] {
 
 export function getPost(category: string, slug: string): Post | undefined {
   return getAllPosts().find((p) => p.category === category && p.slug === slug);
+}
+
+/** 同一個系列的文章，依 seriesOrder 排序（正式網站不含草稿） */
+export function getSeriesPosts(series: string): Post[] {
+  return getAllPosts()
+    .filter((p) => p.series === series)
+    .sort((a, b) => (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0));
+}
+
+/** 去掉標題後面的「｜系列名稱 N」，用在系列導覽和文章頁大標題 */
+export function shortTitle(post: Post): string {
+  if (!post.seriesTitle) return post.title;
+  const i = post.title.indexOf(`｜${post.seriesTitle}`);
+  return i > 0 ? post.title.slice(0, i) : post.title;
+}
+
+/** 站內文章網址 → 文章（找不到或尚未發布時回傳 undefined） */
+const POST_URL = /^\/journal\/([a-z]+)\/([a-z0-9-]+)\/?(?:#.*)?$/;
+
+/** 是不是站內文章的網址，例如 /journal/digital/dns-what-is-it/ */
+export function isPostUrl(href: string): boolean {
+  return POST_URL.test(href);
+}
+
+export function findPostByUrl(href: string): Post | undefined {
+  const m = href.match(POST_URL);
+  return m ? getPost(m[1], m[2]) : undefined;
 }
 
 /** 同專欄的其他文章（最多 3 篇），共同標籤多的排前面 */

@@ -1,0 +1,115 @@
+---
+title: "免費擁有品牌信箱：用 Cloudflare Email Routing 設定 hello@你的網域｜如何建立自己的網站 6"
+description: "有了自己的網域，就能有 hello@你的網域 這種品牌信箱。波波一步步示範怎麼用 Cloudflare Email Routing 免費把品牌信箱轉寄到 Gmail，也說明它的限制。"
+category: "digital"
+date: "2027-01-10"
+tags: ["如何建立自己的網站", "品牌信箱", "Cloudflare", "Email Routing"]
+series: "build-website"
+seriesTitle: "如何建立自己的網站"
+seriesOrder: 6
+cover: "/images/journal/build-website-brand-email-cover.webp"
+coverAlt: "茶茶抱著一封蓋著紅色印章的信，走向一個寫著 hello@ 的小郵筒，波波在旁邊揮手"
+draft: true
+sources:
+  - title: "Cloudflare Docs：Email Routing 入門（只能轉寄，不能寄信）"
+    url: "https://developers.cloudflare.com/email-routing/get-started/"
+  - title: "Cloudflare Docs：Enable Email Routing（建立自訂地址與目的地地址）"
+    url: "https://developers.cloudflare.com/email-routing/get-started/enable-email-routing/"
+  - title: "Cloudflare Docs：Email routing addresses（目的地地址驗證與 Catch-all）"
+    url: "https://developers.cloudflare.com/email-routing/setup/email-routing-addresses/"
+---
+
+<Callout type="discovery" title="波波的調查開場">
+買了 bochalab.com 之後，波波發現一件很棒的事：
+
+原來有了自己的網域，就能擁有 hello@bochalab.com 這種信箱，而且可以不用付月費！
+</Callout>
+
+## 為什麼需要品牌信箱？
+
+- **看起來比較專業**：合作邀約時，`hello@bochalab.com` 比 `bocha12345@gmail.com` 更讓人放心
+- **公私分開**：註冊品牌的 IG、Threads 帳號時用品牌信箱，就不會跟私人帳號混在一起
+- **好記**：信箱和網址用同一個名字，對方一看就記得
+
+## 「轉寄」是什麼意思？
+
+這篇介紹的方法叫做**郵件轉寄（Email Routing）**。
+
+意思是：寄到 `hello@bochalab.com` 的信，會**自動轉到你平常用的信箱**，例如 Gmail。你不用多開一個信箱，也不用多記一組密碼，照樣在 Gmail 收信就好。
+
+就像在郵局申請「代轉郵件」：別人寄到新地址的信，郵局會幫你轉到你真正住的地方。
+
+## 先知道它的限制：只能收，不能寄
+
+Cloudflare 官方文件說明，用 Email Routing 建立的自訂地址**只能用來轉寄**，Cloudflare **不處理寄出的信件，也沒有 SMTP 伺服器**（寄信用的伺服器）。
+
+也就是說：
+
+- ✅ 別人寄給 `hello@bochalab.com` 的信，你收得到
+- ❌ 你回信時，對方看到的寄件者會是你的 Gmail，不是 `hello@bochalab.com`
+
+對剛起步的個人品牌來說，主要的用途是**收合作邀約、註冊帳號**，這樣就夠用了。之後如果需要用品牌信箱寄信，再考慮付費的信箱服務。
+
+## 開始設定之前
+
+你需要準備：
+
+1. **一個自己的網域**，而且 DNS 由 Cloudflare 管理。BOCHA Lab 的網域本來就是在 Cloudflare 買的，所以可以直接設定
+2. **一個你平常在用的信箱**，例如 Gmail，用來接收轉寄的信
+
+## 設定步驟
+
+以下是 BOCHA Lab 實際操作的流程。Cloudflare 後台的畫面可能會改版，如果找不到按鈕，請以官方文件為準。
+
+### 步驟 1：進入 Email Routing
+
+登入 Cloudflare，點選你的網域，在左側選單找到 **Email** 底下的 **Email Routing**。
+
+### 步驟 2：先加入你的私人信箱（目的地地址）
+
+在 **Destination addresses**（目的地地址）頁面，輸入你平常用的信箱，送出。
+
+Cloudflare 會寄一封**驗證信**到這個信箱。打開信，點 **Verify email address**。依照官方文件的說明，**在目的地地址完成驗證之前，指向它的轉寄規則都不會生效**。
+
+<Callout title="茶茶小補充">
+收不到驗證信的話，記得檢查一下垃圾郵件匣！
+</Callout>
+
+### 步驟 3：建立品牌信箱（轉寄規則）
+
+回到 **Routing rules**（轉寄規則）頁面，點 **Create routing rule**：
+
+- **自訂地址**：輸入 `hello`，後面會自動接上 `@你的網域`
+- **動作**：選擇 **Send to an email**（轉寄到信箱）
+- **目的地**：選擇剛剛驗證好的私人信箱
+
+儲存後，列表裡會出現一條 `hello@你的網域` 的規則，確認它是**開啟**的狀態。
+
+### 步驟 4：確認 DNS 記錄
+
+收信需要在 DNS 加上幾筆記錄（MX、SPF 等）。如果你的網域在 Cloudflare，啟用時通常會**自動幫你加好**，不用自己手動填。
+
+<Callout type="warning" title="波波的提醒">
+在 Email Routing 的設定頁最下面，有一個紅色的 **Disable**（停用）按鈕。頁面上寫著，停用會**刪除 Cloudflare 管理的 DNS 記錄，並停止服務**。設定完成後，**不要按它**。
+
+另外，設定頁上那些 DNS 記錄是鎖住的，不需要解鎖，保持原狀就好。
+</Callout>
+
+### 步驟 5：寄一封測試信
+
+用**另一個信箱**，例如公司信箱或朋友的信箱，寄一封信到 `hello@你的網域`，確認你的私人信箱有收到。
+
+不要用目的地信箱自己寄給自己，這樣有時會看不出轉寄有沒有成功。
+
+## 進階：還可以怎麼用？
+
+- **建立多個地址**：例如 `social@` 專門註冊社群帳號、`contact@` 放在網站上，收到信時一看就知道是從哪裡來的
+- **Catch-all（全部接收）**：官方文件說明，開啟後，**寄到你網域的所有信，包括拼錯的地址**，都會轉到同一個信箱。好處是別人拼錯也收得到，缺點是垃圾信可能變多，可以等需要時再開
+
+{/* 大概30分鐘 還沒有收到專屬信件 */}
+
+<Callout type="discovery" title="波波的調查結論">
+有網域就有品牌信箱，用轉寄的方式不用付月費。
+
+記得它只能收、不能寄，還有：Disable 按鈕不要亂按！
+</Callout>
