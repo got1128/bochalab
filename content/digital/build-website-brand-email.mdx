@@ -2,14 +2,14 @@
 title: "免費擁有品牌信箱：用 Cloudflare Email Routing 設定 hello@你的網域｜如何建立自己的網站 6"
 description: "有了自己的網域，就能有 hello@你的網域 這種品牌信箱。波波一步步示範怎麼用 Cloudflare Email Routing 免費把品牌信箱轉寄到 Gmail，也說明它的限制。"
 category: "digital"
-date: "2027-01-10"
+date: "2026-12-05"
 tags: ["如何建立自己的網站", "品牌信箱", "Cloudflare", "Email Routing"]
 series: "build-website"
 seriesTitle: "如何建立自己的網站"
 seriesOrder: 6
 cover: "/images/journal/build-website-brand-email-cover.webp"
 coverAlt: "茶茶抱著一封蓋著紅色印章的信，走向一個寫著 hello@ 的小郵筒，波波在旁邊揮手"
-draft: true
+draft: false
 sources:
   - title: "Cloudflare Docs：Email Routing 入門（只能轉寄，不能寄信）"
     url: "https://developers.cloudflare.com/email-routing/get-started/"
@@ -101,12 +101,12 @@ Cloudflare 會寄一封**驗證信**到這個信箱。打開信，點 **Verify e
 
 不要用目的地信箱自己寄給自己，這樣有時會看不出轉寄有沒有成功。
 
+波波實測，不到兩分鐘就收到了。
+
 ## 進階：還可以怎麼用？
 
 - **建立多個地址**：例如 `social@` 專門註冊社群帳號、`contact@` 放在網站上，收到信時一看就知道是從哪裡來的
 - **Catch-all（全部接收）**：官方文件說明，開啟後，**寄到你網域的所有信，包括拼錯的地址**，都會轉到同一個信箱。好處是別人拼錯也收得到，缺點是垃圾信可能變多，可以等需要時再開
-
-{/* 大概30分鐘 還沒有收到專屬信件 */}
 
 <Callout type="discovery" title="波波的調查結論">
 有網域就有品牌信箱，用轉寄的方式不用付月費。

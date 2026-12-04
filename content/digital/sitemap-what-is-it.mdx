@@ -1,6 +1,6 @@
 ---
 title: "Sitemap 是什麼？網站地圖怎麼幫 Google 找到你的文章"
-description: "Sitemap 是寫給搜尋引擎看的網站地圖。鼠鼠拿自己網站的 sitemap.xml 當例子，說明它長什麼樣子、哪些網站需要、怎麼提交給 Google，以及常見的誤會。"
+description: "Sitemap 是寫給搜尋引擎看的網站地圖。波波拿 BOCHA Lab 的 sitemap.xml 當例子，說明它長什麼樣子、哪些網站需要、怎麼提交給 Google，以及常見的誤會。"
 category: "digital"
 date: "2026-11-27"
 tags: ["網站", "SEO", "Sitemap", "Google Search Console"]
@@ -14,7 +14,9 @@ sources:
     url: "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap"
 ---
 
-Wheek！鼠鼠的網站上線之後，遇到一個新問題：**Google 要怎麼知道我們有哪些文章？**
+<Callout type="discovery" title="波波的調查開場">
+Wheek！BOCHA Lab 的網站上線之後，波波遇到一個新問題：**Google 要怎麼知道我們有哪些文章？**
+</Callout>
 
 搜尋引擎會派出「爬蟲」，沿著網頁之間的連結一頁一頁逛。但如果網站很新、還沒有什麼人連過來，爬蟲可能要過一陣子才會發現你。這時候，就輪到 **Sitemap** 出場了。
 
@@ -26,7 +28,7 @@ Google 的說明是：Sitemap 是一個檔案，網站在裡面提供網頁、�
 
 ## Sitemap 長什麼樣子？
 
-最常見的是 XML 格式。鼠鼠特派員網站的 Sitemap 就放在 `https://bochalab.com/sitemap.xml`，其中一段（簡化過）長這樣：
+最常見的是 XML 格式。BOCHA Lab 的 Sitemap 就放在 `https://bochalab.com/sitemap.xml`，其中一段（簡化過）長這樣：
 
 ```xml
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -56,8 +58,8 @@ Google 建議 `<loc>` 用完整的網址，不要只寫 `/journal/`；也建議�
 
 反過來說，如果網站**很小**（Google 的定義是大約 500 頁以下），而且頁面之間都有連結串好，可能不太需要 Sitemap。
 
-<Callout type="discovery" title="那鼠鼠的網站呢？">
-鼠鼠的網站很小，但也是剛上線的新網站，外面還沒有什麼連結。而且我們用的 Next.js 可以在每次更新網站時**自動產生** Sitemap，完全不用手動維護，所以就放上去了。很多 WordPress、Wix 這類架站工具，也會自動幫你產生。
+<Callout title="那 BOCHA Lab 呢？">
+BOCHA Lab 的網站很小，但也是剛上線的新網站，外面還沒有什麼連結。而且我們用的 Next.js 可以在每次更新網站時**自動產生** Sitemap，完全不用手動維護，所以就放上去了。很多 WordPress、Wix 這類架站工具，也會自動幫你產生。
 </Callout>
 
 ## 怎麼把 Sitemap 交給 Google？
@@ -68,7 +70,7 @@ Google 列出幾種方式：
 2. **寫在 robots.txt 裡**：加上一行 `Sitemap: 網址`，爬蟲來的時候就會看到
 3. **Search Console API**：適合要用程式自動提交的人
 
-鼠鼠的 `robots.txt` 裡就有這一行：
+BOCHA Lab 的 `robots.txt` 裡就有這一行：
 
 ```text
 Sitemap: https://bochalab.com/sitemap.xml
@@ -92,9 +94,7 @@ Google 只有在 `<lastmod>` **一直都準確**的時候才會使用它。而�
 
 一個 Sitemap 最多 **50,000 個網址**，或是未壓縮 **50MB**。超過的話要拆成好幾個檔案，再用一個「Sitemap 索引檔」把它們串起來。一般的個人網站通常離這個上限很遠。
 
----
-
-## 鼠鼠的調查小結
+## 小結
 
 - Sitemap 是寫給搜尋引擎看的網站目錄，幫助爬蟲更有效率地找到網頁
 - 新網站、大網站、影音內容多的網站特別需要
@@ -102,4 +102,8 @@ Google 只有在 `<lastmod>` **一直都準確**的時候才會使用它。而�
 - 提交不保證收錄；Google 會忽略 priority 和 changefreq
 - lastmod 要寫真正的重要更新日期
 
-想了解網站的其他基礎知識，可以讀讀 [DNS 是什麼？](/journal/digital/dns-what-is-it/) 和 [HTTPS 是什麼？](/journal/digital/https-what-is-it/)，或到[鼠鼠數位研究所](/journal/digital/)逛逛。
+<Callout type="discovery" title="波波的調查結論">
+Sitemap 是交給 Google 的館藏目錄，能幫爬蟲更快找到文章，但不保證一定收錄。
+
+想了解網站的其他基礎知識，可以讀讀 [DNS 是什麼？](/journal/digital/dns-what-is-it/)和 [HTTPS 是什麼？](/journal/digital/https-what-is-it/)。網站上線後還要做哪些設定，可以看[網站上線之後：讓 Google 找到你，也知道誰來看](/journal/digital/build-website-after-launch/)。
+</Callout>

@@ -1,6 +1,6 @@
 ---
 title: "HTTPS 是什麼？網址前面的小鎖頭，跟 HTTP 差在哪裡"
-description: "HTTP 像明信片，HTTPS 像封好的信。鼠鼠用寄信的比喻，帶你看懂 HTTPS 怎麼保護你和網站之間的資料，以及架網站時怎麼免費開啟 HTTPS。"
+description: "HTTP 像明信片，HTTPS 像封好的信。波波用寄信的比喻，帶你看懂 HTTPS 怎麼保護你和網站之間的資料，以及架網站時怎麼免費開啟 HTTPS。"
 category: "digital"
 date: "2026-11-27"
 tags: ["網站", "HTTPS", "網路安全", "網路基礎"]
@@ -26,7 +26,9 @@ sources:
     url: "https://blog.google/products/chrome/milestone-chrome-security-marking-http-not-secure/"
 ---
 
-Wheek！上一次鼠鼠調查了 DNS，知道網址是怎麼找到網站的。這次要調查的，是網址最前面那幾個字：**`https://`**，還有網址列旁邊常常出現的小鎖頭。
+<Callout type="discovery" title="波波的調查開場">
+Wheek！上一次波波調查了 DNS，知道網址是怎麼找到網站的。這次要調查的，是網址最前面那幾個字：**`https://`**，還有網址列旁邊常常出現的小鎖頭。
+</Callout>
 
 ## 先看 HTTP：網頁是怎麼送過來的
 
@@ -64,8 +66,8 @@ MDN 也提到，這種安全的連線讓我們可以放心地和伺服器交換�
 
 以前憑證通常要花錢買，也要手動設定。現在很多網站使用 **Let's Encrypt**：根據它的官方說明，Let's Encrypt 是一個免費、自動化、開放的憑證機構，由非營利組織 ISRG 營運，目標是讓網站可以**自動**取得瀏覽器信任的憑證，不需要人工處理。
 
-<Callout type="discovery" title="鼠鼠的網站就是這樣做的">
-鼠鼠特派員的網站放在 GitHub Pages。GitHub 的文件說明，所有 GitHub Pages 網站（包括使用自訂網域的網站）都支援 HTTPS，GitHub 會自動向 Let's Encrypt 申請憑證。我們只要在設定裡勾選 **Enforce HTTPS**，所有用 HTTP 連進來的人，就會被自動轉到 HTTPS。
+<Callout title="BOCHA Lab 就是這樣做的">
+BOCHA Lab 的網站放在 GitHub Pages。GitHub 的文件說明，所有 GitHub Pages 網站（包括使用自訂網域的網站）都支援 HTTPS，GitHub 會自動向 Let's Encrypt 申請憑證。我們只要在設定裡勾選 **Enforce HTTPS**，所有用 HTTP 連進來的人，就會被自動轉到 HTTPS。
 </Callout>
 
 ## 為什麼網站都應該用 HTTPS？
@@ -78,9 +80,7 @@ MDN 也提到，這種安全的連線讓我們可以放心地和伺服器交換�
 有 HTTPS 不代表排名就會變好。對搜尋來說，**好的內容還是最重要的**，HTTPS 比較像是「基本禮貌」。
 </Callout>
 
----
-
-## 鼠鼠的調查小結
+## 小結
 
 - HTTP 是瀏覽器和伺服器溝通的規則，HTTPS 是它的加密版本，用 TLS 加密
 - HTTP 像明信片，HTTPS 像封好的信
@@ -88,4 +88,8 @@ MDN 也提到，這種安全的連線讓我們可以放心地和伺服器交換�
 - 網站需要憑證才能開啟 HTTPS，Let's Encrypt 提供免費、自動的憑證
 - 用 GitHub Pages 架站，記得勾選 Enforce HTTPS
 
-想知道網址怎麼找到網站，可以先讀上一篇的調查：[DNS 是什麼？](/journal/digital/dns-what-is-it/)網站開好 HTTPS 之後，下一步可以看看 [Sitemap 是什麼？](/journal/digital/sitemap-what-is-it/)，讓 Google 更快找到你的文章。更多網站製作的知識，都在[鼠鼠數位研究所](/journal/digital/)。
+<Callout type="discovery" title="波波的調查結論">
+HTTPS 保護的是「信在路上不被偷看」，不保證「收信的人是好人」。
+
+想知道網址怎麼找到網站，可以先讀上一篇：[DNS 是什麼？](/journal/digital/dns-what-is-it/)網站開好 HTTPS 之後，下一步可以看看 [Sitemap 是什麼？](/journal/digital/sitemap-what-is-it/)，讓 Google 更快找到你的文章。
+</Callout>
